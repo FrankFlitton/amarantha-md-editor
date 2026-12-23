@@ -13,7 +13,10 @@
 # workspace packages (core/editor/mdx/source/theme) via npm workspaces
 # symlinks + Vite path aliases pointing at their raw src/ (no publish/build
 # step of their own), which only resolve when installed from the root.
+# Set here as well as in the dashboard: with a blank base directory the
+# `cd ../..` below leaves the repo and the build fails.
 [build]
+  base = "packages/web"
   command = "cd ../.. && npm ci && npm run build --workspace @amarantha/web"
   publish = "dist"
 
